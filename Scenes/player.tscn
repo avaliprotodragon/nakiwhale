@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://crd2mjstgt7h7"]
 
-[ext_resource type="Script" uid="uid://cxet6t5k58uu" path="res://Scripts/Player.cs" id="1_vgqql"]
+[ext_resource type="Script" uid="uid://cxet6t5k58uu" path="res://Scripts/PlayerScripts/Player.cs" id="1_vgqql"]
 [ext_resource type="Texture2D" uid="uid://2353db0fm7vc" path="res://Assets/nakiwhale.png" id="2_fkybt"]
+[ext_resource type="Script" uid="uid://b86x64kspq2ob" path="res://Scripts/PlayerScripts/Camera.cs" id="3_fkybt"]
 [ext_resource type="Script" uid="uid://bdwjfswuga772" path="res://StateMachine.cs" id="3_x3wgy"]
 [ext_resource type="Script" uid="uid://b2ciiwgceu7gn" path="res://Idle.cs" id="4_3smsa"]
 
@@ -24,12 +25,18 @@ texture = ExtResource("2_fkybt")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.13720703, 0)
 shape = SubResource("CapsuleShape3D_6oxv2")
 
-[node name="Camera" type="Node3D" parent="." unique_id=917027463]
+[node name="Camera" type="Node3D" parent="." unique_id=917027463 node_paths=PackedStringArray("camera3D", "raycast", "visuals")]
+script = ExtResource("3_fkybt")
+camera3D = NodePath("Camera3D")
+raycast = NodePath("RayCast3D")
+visuals = NodePath("../Sprite3D")
 
-[node name="SpringArm3D" type="SpringArm3D" parent="Camera" unique_id=57272468]
-
-[node name="Camera3D" type="Camera3D" parent="Camera/SpringArm3D" unique_id=1543838929]
+[node name="Camera3D" type="Camera3D" parent="Camera" unique_id=1543838929]
 transform = Transform3D(1, 0, 0, 0, 0.9976843, -0.06801529, 0, 0.06801529, 0.9976843, 0.469, 0.457, 2.155)
+far = 2000.0
+
+[node name="RayCast3D" type="RayCast3D" parent="Camera" unique_id=116172068]
+target_position = Vector3(0.469, 0.457, 2.155)
 
 [node name="StateMachine" type="Node" parent="." unique_id=1181162876 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("3_x3wgy")
@@ -43,3 +50,5 @@ script = ExtResource("4_3smsa")
 [node name="Walking" type="Node" parent="StateMachine/Movement" unique_id=648925084]
 
 [node name="Actions" type="Node" parent="StateMachine" unique_id=842693216]
+
+[connection signal="camera_rotate" from="Camera" to="." method="_on_camera_rotate"]

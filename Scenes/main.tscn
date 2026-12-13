@@ -60,7 +60,20 @@ size = Vector3(2, 2, 2)
 [sub_resource type="BoxShape3D" id="BoxShape3D_f18ig"]
 size = Vector3(2, 2, 2)
 
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_f7b5r"]
+
+[sub_resource type="Sky" id="Sky_ikl8t"]
+sky_material = SubResource("ProceduralSkyMaterial_f7b5r")
+
+[sub_resource type="Environment" id="Environment_6oxv2"]
+background_mode = 2
+sky = SubResource("Sky_ikl8t")
+
 [node name="main" type="Node" unique_id=1890152055]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=688957776]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
 
 [node name="Objects" type="Node3D" parent="." unique_id=1660286162]
 
@@ -126,3 +139,6 @@ metadata/_edit_group_ = true
 
 [node name="Player" parent="." unique_id=344870658 instance=ExtResource("6_21xkr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6594942, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1871747187]
+environment = SubResource("Environment_6oxv2")

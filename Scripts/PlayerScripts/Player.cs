@@ -19,16 +19,21 @@ public partial class Player : CharacterBody3D
         }
     }
 
-    public override void _Process(double delta)
+    public override void _PhysicsProcess(double delta)
     {
         
     }
 
-    private void _on_velocity_update(Godot.Vector3 velocity)
+    private void _on_camera_rotate(float value)
+    {
+        RotateY(value);
+    }
+
+    private void _on_velocity_update(Vector3 velocity)
     {
     }
 
-    private void _on_visuals_update(Godot.Vector3 rotation)
+    private void _on_visuals_update(Vector3 rotation)
     {
     }
 }
