@@ -16,7 +16,6 @@ public partial class Player : CharacterBody3D
 
             state.velocity_update += _on_velocity_update;
             state.visuals_update += _on_visuals_update;
-
         }
     }
 
