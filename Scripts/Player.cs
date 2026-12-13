@@ -21,6 +21,7 @@ public partial class Player : CharacterBody3D
 
     public override void _Process(double delta)
     {
+        
     }
 
     private void _on_velocity_update(Godot.Vector3 velocity)
