@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://crd2mjstgt7h7"]
+
+[ext_resource type="Script" uid="uid://cxet6t5k58uu" path="res://Scripts/Player.cs" id="1_vgqql"]
+[ext_resource type="Texture2D" uid="uid://2353db0fm7vc" path="res://Assets/nakiwhale.png" id="2_fkybt"]
+[ext_resource type="Script" uid="uid://bdwjfswuga772" path="res://StateMachine.cs" id="3_x3wgy"]
+[ext_resource type="Script" uid="uid://b2ciiwgceu7gn" path="res://Idle.cs" id="4_3smsa"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6oxv2"]
+radius = 0.49609375
+height = 1.4736328
+
+[node name="Player" type="CharacterBody3D" unique_id=344870658 node_paths=PackedStringArray("visuals", "state_machine")]
+script = ExtResource("1_vgqql")
+visuals = NodePath("Sprite3D")
+state_machine = NodePath("StateMachine")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1169669038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13203198, 0, 0)
+pixel_size = 0.0025
+shaded = true
+texture = ExtResource("2_fkybt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1339339513]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.13720703, 0)
+shape = SubResource("CapsuleShape3D_6oxv2")
+
+[node name="Camera" type="Node3D" parent="." unique_id=917027463]
+
+[node name="SpringArm3D" type="SpringArm3D" parent="Camera" unique_id=57272468]
+
+[node name="Camera3D" type="Camera3D" parent="Camera/SpringArm3D" unique_id=1543838929]
+transform = Transform3D(1, 0, 0, 0, 0.9976843, -0.06801529, 0, 0.06801529, 0.9976843, 0.469, 0.457, 2.155)
+
+[node name="StateMachine" type="Node" parent="." unique_id=1181162876 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("3_x3wgy")
+initial_state = NodePath("Movement/Idle")
+
+[node name="Movement" type="Node" parent="StateMachine" unique_id=355842723]
+
+[node name="Idle" type="Node" parent="StateMachine/Movement" unique_id=724766768]
+script = ExtResource("4_3smsa")
+
+[node name="Walking" type="Node" parent="StateMachine/Movement" unique_id=648925084]
+
+[node name="Actions" type="Node" parent="StateMachine" unique_id=842693216]

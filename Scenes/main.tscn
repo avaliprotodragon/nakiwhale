@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bcpjldyav4equ" path="res://Assets/Textures/Green/texture_04.png" id="3_6bp64"]
 [ext_resource type="Texture2D" uid="uid://cwxg3ltv3doqi" path="res://Assets/Textures/Orange/texture_04.png" id="4_344ge"]
 [ext_resource type="Texture2D" uid="uid://cyjndy5q41rls" path="res://Assets/Textures/Purple/texture_04.png" id="5_ynf5e"]
+[ext_resource type="PackedScene" uid="uid://crd2mjstgt7h7" path="res://Scenes/player.tscn" id="6_21xkr"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6e2d7"]
 albedo_texture = ExtResource("1_kry3j")
@@ -122,3 +123,6 @@ metadata/_edit_group_ = true
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/Box3" unique_id=165900627]
 shape = SubResource("BoxShape3D_f18ig")
 metadata/_edit_group_ = true
+
+[node name="Player" parent="." unique_id=344870658 instance=ExtResource("6_21xkr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6594942, 0)

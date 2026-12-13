@@ -1,0 +1,19 @@
+﻿Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2012
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nakiwhale 2", "Nakiwhale 2.csproj", "{3B3DE8B9-05CC-4A51-9967-7B1F15326530}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+	Debug|Any CPU = Debug|Any CPU
+	ExportDebug|Any CPU = ExportDebug|Any CPU
+	ExportRelease|Any CPU = ExportRelease|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3B3DE8B9-05CC-4A51-9967-7B1F15326530}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3B3DE8B9-05CC-4A51-9967-7B1F15326530}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3B3DE8B9-05CC-4A51-9967-7B1F15326530}.ExportDebug|Any CPU.ActiveCfg = ExportDebug|Any CPU
+		{3B3DE8B9-05CC-4A51-9967-7B1F15326530}.ExportDebug|Any CPU.Build.0 = ExportDebug|Any CPU
+		{3B3DE8B9-05CC-4A51-9967-7B1F15326530}.ExportRelease|Any CPU.ActiveCfg = ExportRelease|Any CPU
+		{3B3DE8B9-05CC-4A51-9967-7B1F15326530}.ExportRelease|Any CPU.Build.0 = ExportRelease|Any CPU
+	EndGlobalSection
+EndGlobal
