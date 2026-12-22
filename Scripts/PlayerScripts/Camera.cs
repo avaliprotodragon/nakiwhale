@@ -8,28 +8,35 @@ public partial class Camera : Node3D
     [Export] public Camera3D camera3D;
     [Export] public RayCast3D raycast;
     [Export] public Node3D visuals;
-    [Export] public float CameraZoomMaximum = 8;
-    [Export] public float CameraZoomMinimum = 0.5f;
 
-    private Vector3 camera_target_position = Vector3.Zero;
+    private Vector3 _camera_target_position = Vector3.Zero; // Backing field for camera_target_position
+    private Vector3 camera_target_position
+    {
+        get => _camera_target_position;
+        set => _camera_target_position = new Vector3(value.X, value.Y, Mathf.Clamp(value.Z, camera_zoom_min, camera_zoom_max));
+    }
     private Vector3 previous_camera_target_position = Vector3.Zero;
-
     private Vector3 raycast_collision_point;
+
+    // Settings things
+    private float camera_sensitivity_h;
+    private float camera_sensitivity_v;
+    private float camera_sensitivity_zoom;
+    private float camera_zoom_max;
+    private float camera_zoom_min;
+    private int camera_fov;
+    float camera_offset_x;
+    float camera_offset_y;
 
     public override void _Ready()
     {
-        GlobalVariables.Instance.camera3D_sensitivity_horizontal = 0.4f;
-        GlobalVariables.Instance.camera3D_sensitivity_vertical = 0.35f;
-        GlobalVariables.Instance.camera3D_sensitivity_zoom = 0.5f;
-        GlobalVariables.Instance.camera3D_fov = 85;
+        ConfigManager.Instance.config_update += _on_config_update;
+
+        _on_config_update();
 
         raycast_collision_point = camera3D.GlobalPosition;
         camera_target_position = camera3D.Position;
         previous_camera_target_position = camera_target_position;
-
-        GlobalVariables.Instance.camera3D_position_x = camera_target_position.X;
-        GlobalVariables.Instance.camera3D_position_y = camera_target_position.Y;
-        
     }
 
     public override void _Process(double delta)
@@ -37,16 +44,15 @@ public partial class Camera : Node3D
         camera3D.GlobalPosition = camera3D.GlobalPosition.Lerp(raycast_collision_point, 0.4f);
     }
 
-
     public override void _PhysicsProcess(double delta)
     {
         raycast.ForceRaycastUpdate();
+
         if (previous_camera_target_position != camera_target_position)
         {
             raycast.TargetPosition = camera_target_position;
             previous_camera_target_position = camera_target_position;
         }
-
         
         if (raycast.IsColliding())
         {
@@ -57,40 +63,50 @@ public partial class Camera : Node3D
         }
     }
 
-
     public override void _Input(InputEvent @event)
     {
         // Camera rotation
         if (@event is InputEventMouseMotion mouseEvent)
         {   
             // The player itself needs to be rotated so sending a signal to the player
-            EmitSignal(SignalName.camera_rotate, Mathf.DegToRad(-mouseEvent.Relative.X * GlobalVariables.Instance.camera3D_sensitivity_horizontal));
+            EmitSignal(SignalName.camera_rotate, Mathf.DegToRad(-mouseEvent.Relative.X * camera_sensitivity_h));
 
-            visuals.RotateY(Mathf.DegToRad(mouseEvent.Relative.X * GlobalVariables.Instance.camera3D_sensitivity_horizontal)); // Offset visuals rotation from player's actual rotation
+            visuals.RotateY(Mathf.DegToRad(mouseEvent.Relative.X * camera_sensitivity_h)); // Offset visuals rotation from player's actual rotation
 
             // X rotation
-            RotateX(Mathf.DegToRad(-mouseEvent.Relative.Y * GlobalVariables.Instance.camera3D_sensitivity_vertical));
-            RotationDegrees = new Vector3 (Mathf.Clamp(RotationDegrees.X, -90, 90),  RotationDegrees.Y, RotationDegrees.Z);
+            RotateX(Mathf.DegToRad(-mouseEvent.Relative.Y * camera_sensitivity_v));
+            RotationDegrees = new Vector3(Mathf.Clamp(RotationDegrees.X, -90, 90),  RotationDegrees.Y, RotationDegrees.Z);
         }
-
 
         if (Input.IsActionPressed("camera_zoom_out"))
         {
-            camera_target_position += new Vector3(0, 0, GlobalVariables.Instance.camera3D_sensitivity_zoom);
-            camera_target_position = new Vector3(camera_target_position.X, camera_target_position.Y, Mathf.Clamp(camera_target_position.Z, CameraZoomMinimum, CameraZoomMaximum));
+            camera_target_position += new Vector3(0, 0, camera_sensitivity_zoom);
         }
 
         if (Input.IsActionPressed("camera_zoom_in"))
         {
-            camera_target_position -= new Vector3(0, 0, GlobalVariables.Instance.camera3D_sensitivity_zoom);
-            camera_target_position = new Vector3(camera_target_position.X, camera_target_position.Y, Mathf.Clamp(camera_target_position.Z, CameraZoomMinimum, CameraZoomMaximum));
+            camera_target_position -= new Vector3(0, 0, camera_sensitivity_zoom);
         }
 
         if (Input.IsActionPressed("flip_camera"))
         {
             camera_target_position *= new Vector3(-1, 1, 1);
-            GlobalVariables.Instance.camera3D_position_x *= -1;
         }
+    }
 
+    private void _on_config_update()
+    {
+        ConfigFile config = new ConfigFile();
+        
+        config.Load(ConfigManager.config_path);
+
+        camera_sensitivity_h = (float)config.GetValue("Player", "camera_sensitivity_h");
+        camera_sensitivity_v = (float)config.GetValue("Player", "camera_sensitivity_v");
+        camera_sensitivity_zoom = (float)config.GetValue("Player", "camera_sensitivity_zoom");
+        camera_zoom_min = (float)config.GetValue("Player", "camera_zoom_min");
+        camera_zoom_max = (float)config.GetValue("Player", "camera_zoom_max");
+        camera_fov = (int)config.GetValue("Player", "camera_fov");
+        camera_offset_x = (float)config.GetValue("Player", "camera_offset_x");
+        camera_offset_y = (float)config.GetValue("Player", "camera_offset_y");
     }
 }

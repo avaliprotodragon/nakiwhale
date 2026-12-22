@@ -3,8 +3,8 @@
 [ext_resource type="Script" uid="uid://cxet6t5k58uu" path="res://Scripts/PlayerScripts/Player.cs" id="1_vgqql"]
 [ext_resource type="Texture2D" uid="uid://2353db0fm7vc" path="res://Assets/nakiwhale.png" id="2_fkybt"]
 [ext_resource type="Script" uid="uid://b86x64kspq2ob" path="res://Scripts/PlayerScripts/Camera.cs" id="3_fkybt"]
-[ext_resource type="Script" uid="uid://bdwjfswuga772" path="res://StateMachine.cs" id="3_x3wgy"]
-[ext_resource type="Script" uid="uid://b2ciiwgceu7gn" path="res://Idle.cs" id="4_3smsa"]
+[ext_resource type="Script" uid="uid://bdwjfswuga772" path="res://Scripts/PlayerScripts/StateMachine.cs" id="3_x3wgy"]
+[ext_resource type="Script" uid="uid://b2ciiwgceu7gn" path="res://Scripts/PlayerScripts/Idle.cs" id="4_3smsa"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6oxv2"]
 radius = 0.49609375
