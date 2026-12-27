@@ -138,7 +138,7 @@ shape = SubResource("BoxShape3D_f18ig")
 metadata/_edit_group_ = true
 
 [node name="Player" parent="." unique_id=344870658 instance=ExtResource("6_21xkr")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6594942, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4183016, 0)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1871747187]
 environment = SubResource("Environment_6oxv2")

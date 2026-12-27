@@ -6,18 +6,21 @@ public partial class Motion : State
     [Signal] public delegate void velocity_updateEventHandler(Vector3 velocity);
     [Signal] public delegate void visuals_updateEventHandler(Vector3 rotation);
 
+    public const int WALK_SPEED = 4;
+    public const int TURN_SPEED = 10;
+    public const int ACCELERATION = 50;
+
     static Vector2 input = Vector2.Zero;
     public static Vector3 direction = Vector3.Zero;
     public static Vector3 velocity = Vector3.Zero;
 
-    // Uhhhh
     public CharacterBody3D player = null;
     public Node3D visuals = null;
 
     public override void _Ready()
     {
         player = Owner as CharacterBody3D;
-        visuals = GetNode<Node3D>("../../../Sprite3D");
+        visuals = GetNode<Node3D>("../../Sprite3D");
     }
 
     public void get_direction()
@@ -41,7 +44,7 @@ public partial class Motion : State
         }
     }
 
-    public void calculate_velocity(float speed, float acceleration, float delta)
+    public void update_velocity(float speed, float acceleration, float delta)
     {
         velocity = velocity.MoveToward(direction * speed, acceleration * delta);
         EmitSignal(SignalName.velocity_update, velocity);

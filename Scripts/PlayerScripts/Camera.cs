@@ -109,4 +109,6 @@ public partial class Camera : Node3D
         camera_offset_x = (float)config.GetValue("Player", "camera_offset_x");
         camera_offset_y = (float)config.GetValue("Player", "camera_offset_y");
     }
+
+    
 }

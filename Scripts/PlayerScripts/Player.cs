@@ -4,24 +4,46 @@ using System;
 public partial class Player : CharacterBody3D
 {
     [Export] public Node3D visuals;
-    [Export] public StateMachine state_machine;
+    [Export] public Node state_machine;
 
     public override void _Ready()
     {
         Input.MouseMode = Input.MouseModeEnum.Captured;
 
-        for (int i = 0; i < state_machine.state_list_movement_index.Count; ++i)
+        for (int i = 0; i < state_machine.GetChildCount(); ++i)
         {
-            Motion state = state_machine.state_list_movement_index[i];
+            if (state_machine.GetChild(i) is Motion)
+            {
+                Motion state = state_machine.GetChild(i) as Motion;
 
-            state.velocity_update += _on_velocity_update;
-            state.visuals_update += _on_visuals_update;
+                state.velocity_update += _on_velocity_update;
+                state.visuals_update += _on_visuals_update;
+            }
         }
+
     }
 
     public override void _PhysicsProcess(double delta)
     {
-        
+        Velocity += GetGravity() * (float)delta;
+        MoveAndSlide();
+    }
+
+    public override void _UnhandledInput(InputEvent @event)
+    {
+        if (@event is InputEventKey key_event && key_event.Pressed)
+        {
+            if (key_event.Keycode == Key.Escape)
+            {
+                if (Input.MouseMode == Input.MouseModeEnum.Captured)
+                {
+                    Input.MouseMode = Input.MouseModeEnum.Visible;
+                } else
+                {
+                    Input.MouseMode = Input.MouseModeEnum.Captured;
+                }
+            }
+        }
     }
 
     private void _on_camera_rotate(float value)
@@ -31,9 +53,11 @@ public partial class Player : CharacterBody3D
 
     private void _on_velocity_update(Vector3 velocity)
     {
+        Velocity = new Vector3(velocity.X, Velocity.Y, velocity.Z); // Preserves current velocity's Y velocity
     }
 
     private void _on_visuals_update(Vector3 rotation)
     {
+        visuals.Rotation = rotation;
     }
 }
