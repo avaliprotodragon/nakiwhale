@@ -3,6 +3,8 @@ using System;
 
 public partial class State : Node
 {
+    [Signal] public delegate void change_fovEventHandler(float amount, float time);
+
     public StateMachine state_machine;
 
     public virtual void enter() {}

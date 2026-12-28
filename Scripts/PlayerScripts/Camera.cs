@@ -37,6 +37,15 @@ public partial class Camera : Node3D
         raycast_collision_point = camera3D.GlobalPosition;
         camera_target_position = camera3D.Position;
         previous_camera_target_position = camera_target_position;
+
+
+        Node state_machine = GetNode<Node>("../StateMachine");
+
+        for (int i = 0; i < state_machine.GetChildCount(); ++i)
+        {
+            State state = state_machine.GetChild(i) as State;
+            state.change_fov += _on_change_fov;
+        }
     }
 
     public override void _Process(double delta)
@@ -110,5 +119,9 @@ public partial class Camera : Node3D
         camera_offset_y = (float)config.GetValue("Player", "camera_offset_y");
     }
 
-    
+    private void _on_change_fov(float offset, float time)
+    {
+        Tween tween = CreateTween();
+        tween.TweenProperty(camera3D, "fov", camera_fov + offset, time);
+    }
 }

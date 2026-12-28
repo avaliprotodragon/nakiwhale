@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://b86x64kspq2ob" path="res://Scripts/PlayerScripts/Camera.cs" id="3_fkybt"]
 [ext_resource type="Script" uid="uid://bdwjfswuga772" path="res://Scripts/PlayerScripts/StateMachine.cs" id="3_x3wgy"]
 [ext_resource type="Script" uid="uid://booakuymlpaiy" path="res://Scripts/PlayerScripts/Grounded.cs" id="5_fkybt"]
+[ext_resource type="Script" uid="uid://bgvqqpctc70cj" path="res://Scripts/PlayerScripts/Airborne.cs" id="6_x3wgy"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6oxv2"]
 radius = 0.49609375
@@ -44,5 +45,8 @@ initial_state = NodePath("Grounded")
 
 [node name="Grounded" type="Node" parent="StateMachine" unique_id=260354859]
 script = ExtResource("5_fkybt")
+
+[node name="Airborne" type="Node" parent="StateMachine" unique_id=1769063436]
+script = ExtResource("6_x3wgy")
 
 [connection signal="camera_rotate" from="Camera" to="." method="_on_camera_rotate"]

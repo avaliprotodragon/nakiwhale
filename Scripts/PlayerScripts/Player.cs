@@ -18,6 +18,7 @@ public partial class Player : CharacterBody3D
 
                 state.velocity_update += _on_velocity_update;
                 state.visuals_update += _on_visuals_update;
+                state.jump += _on_jump;
             }
         }
 
@@ -51,13 +52,18 @@ public partial class Player : CharacterBody3D
         RotateY(value);
     }
 
-    private void _on_velocity_update(Vector3 velocity)
+    private void _on_velocity_update(Vector3 new_velocity)
     {
-        Velocity = new Vector3(velocity.X, Velocity.Y, velocity.Z); // Preserves current velocity's Y velocity
+        Velocity = new Vector3(new_velocity.X, Velocity.Y, new_velocity.Z); // Preserves current velocity's Y velocity
     }
 
     private void _on_visuals_update(Vector3 rotation)
     {
         visuals.Rotation = rotation;
+    }
+
+    private void _on_jump(float jump_power)
+    {
+        Velocity += new Vector3(0, jump_power, 0);
     }
 }

@@ -5,8 +5,11 @@ public partial class Motion : State
 {
     [Signal] public delegate void velocity_updateEventHandler(Vector3 velocity);
     [Signal] public delegate void visuals_updateEventHandler(Vector3 rotation);
+    [Signal] public delegate void jumpEventHandler(float jump_power);
 
     public const int WALK_SPEED = 4;
+    public const int RUN_SPEED = 8;
+    public const float JUMP_POWER = 8.5f;
     public const int TURN_SPEED = 10;
     public const int ACCELERATION = 50;
 
