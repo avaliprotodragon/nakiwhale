@@ -4,12 +4,213 @@
 [ext_resource type="Texture2D" uid="uid://2353db0fm7vc" path="res://Assets/nakiwhale.png" id="2_fkybt"]
 [ext_resource type="Script" uid="uid://b86x64kspq2ob" path="res://Scripts/PlayerScripts/Camera.cs" id="3_fkybt"]
 [ext_resource type="Script" uid="uid://bdwjfswuga772" path="res://Scripts/PlayerScripts/StateMachine.cs" id="3_x3wgy"]
-[ext_resource type="Script" uid="uid://booakuymlpaiy" path="res://Scripts/PlayerScripts/Grounded.cs" id="5_fkybt"]
-[ext_resource type="Script" uid="uid://bgvqqpctc70cj" path="res://Scripts/PlayerScripts/Airborne.cs" id="6_x3wgy"]
+[ext_resource type="Script" uid="uid://booakuymlpaiy" path="res://Scripts/PlayerScripts/States/Grounded.cs" id="5_fkybt"]
+[ext_resource type="Script" uid="uid://bgvqqpctc70cj" path="res://Scripts/PlayerScripts/States/Airborne.cs" id="6_x3wgy"]
+[ext_resource type="Script" uid="uid://b20yqk8brxbx2" path="res://Scripts/PlayerScripts/Animation.cs" id="7_3smsa"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6oxv2"]
 radius = 0.49609375
 height = 1.4736328
+
+[sub_resource type="Animation" id="Animation_x3wgy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite3D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.13203198, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_f1ek2"]
+resource_name = "grounded_running"
+length = 0.25
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25),
+"transitions": PackedFloat32Array(2.297397, 0.32987702, 1),
+"update": 0,
+"values": [Vector3(0.13203198, 0, 0), Vector3(0.132, 0.025, 0), Vector3(0.13203198, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_8erm5"]
+resource_name = "grounded_walking"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5),
+"transitions": PackedFloat32Array(3.1383355, 0.53588665, 1),
+"update": 0,
+"values": [Vector3(0.13203198, 0, 0), Vector3(0.132, 0.025, 0), Vector3(0.132, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_3smsa"]
+resource_name = "idle"
+length = 3.0000000000000004
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5, 3),
+"transitions": PackedFloat32Array(2.297397, 0.39229208, 1),
+"update": 0,
+"values": [Vector3(1, 1, 1), Vector3(1.025, 1.025, 1.025), Vector3(1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_tx1dd"]
+resource_name = "jumping"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.5),
+"transitions": PackedFloat32Array(0.17075518, 1.8025, 0.6597539, 1),
+"update": 0,
+"values": [Vector3(1, 1, 1), Vector3(1, 1.1, 1), Vector3(1, 0.95, 1), Vector3(1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_gymyn"]
+resource_name = "landing"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25),
+"transitions": PackedFloat32Array(0.22531264, 3.4822025, 1),
+"update": 0,
+"values": [Vector3(1, 1, 1), Vector3(1, 0.9, 1), Vector3(1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_f1ek2"]
+_data = {
+&"RESET": SubResource("Animation_x3wgy"),
+&"grounded_running": SubResource("Animation_f1ek2"),
+&"grounded_walking": SubResource("Animation_8erm5"),
+&"idle": SubResource("Animation_3smsa"),
+&"jumping": SubResource("Animation_tx1dd"),
+&"landing": SubResource("Animation_gymyn")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7dp3o"]
+animation = &"landing"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ukyrk"]
+animation = &"jumping"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_7dp3o"]
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_h4iuc"]
+input_0/name = "jumping"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = true
+input_1/name = "landing"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_8erm5"]
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_f1ek2"]
+xfade_time = 0.2
+input_0/name = "grounded"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = true
+input_1/name = "airborne"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_tx1dd"]
+xfade_time = 0.2
+input_0/name = "idle"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = true
+input_1/name = "walking"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
+input_2/name = "running"
+input_2/auto_advance = false
+input_2/break_loop_at_end = false
+input_2/reset = true
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gymyn"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fd4e3"]
+animation = &"grounded_running"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_pu2lt"]
+animation = &"grounded_walking"
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_21xkr"]
+graph_offset = Vector2(-137.44307, 26.627934)
+nodes/output/position = Vector2(1381.8232, -200.00073)
+nodes/grounded/node = SubResource("AnimationNodeTransition_tx1dd")
+nodes/grounded/position = Vector2(163.63696, -218.18262)
+nodes/idle/node = SubResource("AnimationNodeAnimation_gymyn")
+nodes/idle/position = Vector2(-127.27319, -309.09204)
+nodes/walking/node = SubResource("AnimationNodeAnimation_pu2lt")
+nodes/walking/position = Vector2(-181.81885, -127.27319)
+nodes/controller/node = SubResource("AnimationNodeTransition_f1ek2")
+nodes/controller/position = Vector2(454.54712, -163.63696)
+nodes/airborne/node = SubResource("AnimationNodeTransition_8erm5")
+nodes/airborne/position = Vector2(163.63696, 290.91016)
+nodes/running/node = SubResource("AnimationNodeAnimation_fd4e3")
+nodes/running/position = Vector2(-181.81885, 54.545654)
+nodes/OneShot/node = SubResource("AnimationNodeOneShot_7dp3o")
+nodes/OneShot/position = Vector2(1036.3674, -200.00073)
+nodes/actions/node = SubResource("AnimationNodeTransition_h4iuc")
+nodes/actions/position = Vector2(727.2754, 218.18262)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_ukyrk")
+nodes/Animation/position = Vector2(527.27466, 127.27319)
+"nodes/Animation 2/node" = SubResource("AnimationNodeAnimation_7dp3o")
+"nodes/Animation 2/position" = Vector2(527.27466, 309.09204)
+node_connections = [&"output", 0, &"OneShot", &"grounded", 0, &"idle", &"grounded", 1, &"walking", &"grounded", 2, &"running", &"controller", 0, &"grounded", &"controller", 1, &"airborne", &"OneShot", 0, &"controller", &"OneShot", 1, &"actions", &"actions", 0, &"Animation", &"actions", 1, &"Animation 2"]
 
 [node name="Player" type="CharacterBody3D" unique_id=344870658 node_paths=PackedStringArray("visuals", "state_machine")]
 script = ExtResource("1_vgqql")
@@ -34,6 +235,7 @@ visuals = NodePath("../Sprite3D")
 
 [node name="Camera3D" type="Camera3D" parent="Camera" unique_id=1543838929]
 transform = Transform3D(1, 0, 0, 0, 0.9976843, -0.06801529, 0, 0.06801529, 0.9976843, 0.469, 0.457, 2.155)
+fov = 80.0
 far = 2000.0
 
 [node name="RayCast3D" type="RayCast3D" parent="Camera" unique_id=116172068]
@@ -48,5 +250,33 @@ script = ExtResource("5_fkybt")
 
 [node name="Airborne" type="Node" parent="StateMachine" unique_id=1769063436]
 script = ExtResource("6_x3wgy")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1177325375]
+libraries/ = SubResource("AnimationLibrary_f1ek2")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=510960218]
+tree_root = SubResource("AnimationNodeBlendTree_21xkr")
+anim_player = NodePath("../AnimationPlayer")
+parameters/grounded/current_state = "idle"
+parameters/grounded/transition_request = ""
+parameters/grounded/current_index = 0
+parameters/grounded/observer = null
+parameters/controller/current_state = "grounded"
+parameters/controller/transition_request = ""
+parameters/controller/current_index = 0
+parameters/controller/observer = null
+parameters/airborne/current_state = ""
+parameters/airborne/transition_request = ""
+parameters/airborne/current_index = -1
+parameters/airborne/observer = null
+parameters/OneShot/active = false
+parameters/OneShot/internal_active = false
+parameters/OneShot/request = 0
+parameters/OneShot/observer = null
+parameters/actions/current_state = "jump"
+parameters/actions/transition_request = ""
+parameters/actions/current_index = 0
+parameters/actions/observer = null
+script = ExtResource("7_3smsa")
 
 [connection signal="camera_rotate" from="Camera" to="." method="_on_camera_rotate"]

@@ -29,7 +29,7 @@ public partial class ConfigManager : Node
             config.SetValue("Player", "camera_sensitivity_zoom", 0.5f);
             config.SetValue("Player", "camera_zoom_min", 0.5f);
             config.SetValue("Player", "camera_zoom_max", 8f);
-            config.SetValue("Player", "camera_fov", 85);
+            config.SetValue("Player", "camera_fov", 80);
             config.SetValue("Player", "camera_offset_x", 0.469f);
             config.SetValue("Player", "camera_offset_y", 0.457f);
 
