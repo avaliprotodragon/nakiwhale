@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Nakiwhale 2"
+config/name="Nakiwhale"
 run/main_scene="uid://cy3j51d4sdudm"
 config/features=PackedStringArray("4.8", "C#", "Forward Plus")
 config/icon="res://icon.svg"
