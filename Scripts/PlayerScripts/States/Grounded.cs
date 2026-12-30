@@ -14,7 +14,8 @@ public partial class Grounded : Motion
 
     public override void enter()
     {
-        GD.Print(Name);
+        current_state = States.IDLE;
+        EmitSignal(SignalName.play_animation, "grounded", "idle");
     }
 
 	public override void update(float delta)

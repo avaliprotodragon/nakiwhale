@@ -5,6 +5,7 @@ public partial class State : Node
 {
     [Signal] public delegate void change_fovEventHandler(float amount, float time);
     [Signal] public delegate void play_animationEventHandler(string category, string animation);
+    [Signal] public delegate void play_soundEventHandler(string sound);
 
     public StateMachine state_machine;
 

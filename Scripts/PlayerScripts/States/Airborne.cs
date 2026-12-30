@@ -14,7 +14,8 @@ public partial class Airborne : Motion
 
     public override void enter()
     {
-        GD.Print(Name);
+        current_state = States.IDLE;
+        EmitSignal(SignalName.play_animation, "airborne", "placeholder");
     }
 
 	public override void update(float delta)
