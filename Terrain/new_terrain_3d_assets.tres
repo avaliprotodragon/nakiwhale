@@ -1,0 +1,43 @@
+[gd_resource type="Terrain3DAssets" format=3 uid="uid://c7oqpa0uqa0bf"]
+
+[ext_resource type="Texture2D" uid="uid://bfwkxhjlrn1ou" path="res://Terrain/grass.jpg" id="1_6nu0m"]
+[ext_resource type="Texture2D" uid="uid://brfmbm33dhrqe" path="res://Terrain/grass_texture.png" id="2_d1jax"]
+[ext_resource type="Texture2D" uid="uid://dsxguoddqxoa5" path="res://Terrain/dirt.jpg" id="3_asgil"]
+[ext_resource type="Texture2D" uid="uid://ch2ariiak7jme" path="res://Terrain/dirt_texture.png" id="4_in1ct"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wsu2k"]
+transparency = 4
+cull_mode = 2
+vertex_color_use_as_albedo = true
+backlight_enabled = true
+backlight = Color(0.5, 0.5, 0.5, 1)
+distance_fade_mode = 1
+distance_fade_min_distance = 128.0
+distance_fade_max_distance = 96.0
+metadata/terrain3d_generated_material = true
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_k12tt"]
+generated_type = 1
+height_offset = 0.5
+density = 10.0
+material_override = SubResource("StandardMaterial3D_wsu2k")
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 128.0
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_fevyy"]
+name = "grass"
+albedo_color = Color(0.7065498, 0.822695, 0.6226672, 1)
+albedo_texture = ExtResource("1_6nu0m")
+normal_texture = ExtResource("2_d1jax")
+uv_scale = 0.5
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_fdnlq"]
+name = "dirt"
+id = 1
+albedo_texture = ExtResource("3_asgil")
+normal_texture = ExtResource("4_in1ct")
+
+[resource]
+mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_k12tt")])
+texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_fevyy"), SubResource("Terrain3DTextureAsset_fdnlq")])

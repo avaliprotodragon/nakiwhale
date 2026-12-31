@@ -1,144 +1,588 @@
-[gd_scene format=3 uid="uid://cy3j51d4sdudm"]
+[gd_scene format=3 uid="uid://cee6dr3v5uho5"]
 
-[ext_resource type="Texture2D" uid="uid://snf5vjq7qy3e" path="res://Assets/Textures/Dark/texture_01.png" id="1_kry3j"]
-[ext_resource type="Texture2D" uid="uid://bfed6ncgd28yk" path="res://Assets/Textures/Dark/texture_03.png" id="2_21xkr"]
-[ext_resource type="Texture2D" uid="uid://bcpjldyav4equ" path="res://Assets/Textures/Green/texture_04.png" id="3_6bp64"]
-[ext_resource type="Texture2D" uid="uid://cwxg3ltv3doqi" path="res://Assets/Textures/Orange/texture_04.png" id="4_344ge"]
-[ext_resource type="Texture2D" uid="uid://cyjndy5q41rls" path="res://Assets/Textures/Purple/texture_04.png" id="5_ynf5e"]
-[ext_resource type="PackedScene" uid="uid://crd2mjstgt7h7" path="res://Scenes/player.tscn" id="6_21xkr"]
+[ext_resource type="Texture2D" uid="uid://qths4l73bi5x" path="res://Assets/Skyboxes/skybox-orion-226-4096.hdr" id="1_6iyac"]
+[ext_resource type="PackedScene" uid="uid://crd2mjstgt7h7" path="res://Scenes/player.tscn" id="1_jjgbg"]
+[ext_resource type="Terrain3DAssets" uid="uid://c7oqpa0uqa0bf" path="res://Terrain/new_terrain_3d_assets.tres" id="10_hptm8"]
+[ext_resource type="Texture2D" uid="uid://bfed6ncgd28yk" path="res://Assets/Textures/Dark/texture_03.png" id="11_wsu2k"]
+[ext_resource type="Texture2D" uid="uid://snf5vjq7qy3e" path="res://Assets/Textures/Dark/texture_01.png" id="12_k12tt"]
+[ext_resource type="Texture2D" uid="uid://cv6qrsyu85x60" path="res://Assets/Textures/Green/texture_02.png" id="13_h1bgf"]
+[ext_resource type="Texture2D" uid="uid://6xaidtmqg7ce" path="res://Assets/Textures/Orange/texture_02.png" id="14_b3802"]
+[ext_resource type="Texture2D" uid="uid://bmxe0ndd5egqg" path="res://Assets/Textures/Purple/texture_02.png" id="15_fevyy"]
+[ext_resource type="Texture2D" uid="uid://dukcxgg6p57mu" path="res://Assets/Textures/Red/texture_02.png" id="16_k12tt"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6e2d7"]
-albedo_texture = ExtResource("1_kry3j")
-uv1_triplanar = true
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_u50mg"]
+sky_horizon_color = Color(0.87867075, 0.558812, 0.49347132, 1)
+sky_curve = 0.12613454
+sky_energy_multiplier = 0.25
+sky_cover = ExtResource("1_6iyac")
+ground_horizon_color = Color(0.8784314, 0.5568628, 0.49411765, 1)
+ground_energy_multiplier = 0.25
 
-[sub_resource type="BoxMesh" id="BoxMesh_6oxv2"]
-material = SubResource("StandardMaterial3D_6e2d7")
-size = Vector3(400, 0.2, 400)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_tjbu5"]
-size = Vector3(400, 0.2, 400)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nivui"]
-albedo_texture = ExtResource("2_21xkr")
-uv1_triplanar = true
-
-[sub_resource type="BoxMesh" id="BoxMesh_ikl8t"]
-material = SubResource("StandardMaterial3D_nivui")
-size = Vector3(10, 5, 0.5)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_3qyq8"]
-size = Vector3(10, 5, 0.5)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wq7dt"]
-albedo_texture = ExtResource("3_6bp64")
-uv1_triplanar = true
-
-[sub_resource type="BoxMesh" id="BoxMesh_oashu"]
-material = SubResource("StandardMaterial3D_wq7dt")
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_bka7e"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_esr12"]
-albedo_texture = ExtResource("4_344ge")
-uv1_triplanar = true
-
-[sub_resource type="BoxMesh" id="BoxMesh_nks8n"]
-material = SubResource("StandardMaterial3D_esr12")
-size = Vector3(1.5, 1.5, 1.5)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_bk410"]
-size = Vector3(1.5, 1.5, 1.5)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6r21c"]
-albedo_texture = ExtResource("5_ynf5e")
-uv1_triplanar = true
-
-[sub_resource type="BoxMesh" id="BoxMesh_osah3"]
-material = SubResource("StandardMaterial3D_6r21c")
-size = Vector3(2, 2, 2)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_f18ig"]
-size = Vector3(2, 2, 2)
-
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_f7b5r"]
-
-[sub_resource type="Sky" id="Sky_ikl8t"]
-sky_material = SubResource("ProceduralSkyMaterial_f7b5r")
+[sub_resource type="Sky" id="Sky_kltya"]
+sky_material = SubResource("ProceduralSkyMaterial_u50mg")
 
 [sub_resource type="Environment" id="Environment_6oxv2"]
 background_mode = 2
-sky = SubResource("Sky_ikl8t")
+sky = SubResource("Sky_kltya")
+glow_enabled = true
+glow_levels/1 = 1.0
+glow_levels/2 = 1.0
+glow_levels/3 = 1.0
+glow_levels/4 = 1.0
+glow_levels/5 = 1.0
+glow_levels/6 = 1.0
+glow_levels/7 = 1.0
+glow_normalized = true
+glow_intensity = 0.1
+glow_blend_mode = 0
+fog_enabled = true
+fog_light_color = Color(0.91922075, 0.5159709, 0.39468592, 1)
+fog_sun_scatter = 0.75
+fog_density = 0.0004
+fog_sky_affect = 0.07
 
-[node name="main" type="Node" unique_id=1890152055]
+[sub_resource type="BoxShape3D" id="BoxShape3D_ikl8t"]
+size = Vector3(40, 1, 30)
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=688957776]
-transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+[sub_resource type="BoxMesh" id="BoxMesh_6oxv2"]
+size = Vector3(40, 1, 30)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hibaj"]
+albedo_texture = ExtResource("11_wsu2k")
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_ikl8t"]
+size = Vector3(20, 10, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pdsj5"]
+albedo_texture = ExtResource("12_k12tt")
+uv1_triplanar = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f7b5r"]
+size = Vector3(20, 10, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_c2iyn"]
+size = Vector3(2, 2, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ee4r6"]
+albedo_texture = ExtResource("13_h1bgf")
+uv1_triplanar = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c2iyn"]
+size = Vector3(2, 2, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gt3je"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3pmx8"]
+albedo_texture = ExtResource("14_b3802")
+uv1_triplanar = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u50mg"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_cbgmd"]
+size = Vector3(1.5, 1.5, 1.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1w6v2"]
+albedo_texture = ExtResource("15_fevyy")
+uv1_triplanar = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ueoa1"]
+size = Vector3(1.5, 1.5, 1.5)
+
+[sub_resource type="PrismMesh" id="PrismMesh_6oxv2"]
+left_to_right = 0.0
+size = Vector3(2.5, 2, 1.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h1bgf"]
+albedo_texture = ExtResource("16_k12tt")
+uv1_triplanar = true
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_b3802"]
+data = PackedVector3Array(-1.25, 1, 0.75, 1.25, -1, 0.75, -1.25, -1, 0.75, -1.25, 1, -0.75, -1.25, -1, -0.75, 1.25, -1, -0.75, -1.25, 1, 0.75, -1.25, 1, -0.75, 1.25, -1, 0.75, -1.25, 1, -0.75, 1.25, -1, -0.75, 1.25, -1, 0.75, -1.25, 1, -0.75, -1.25, 1, 0.75, -1.25, -1, -0.75, -1.25, 1, 0.75, -1.25, -1, 0.75, -1.25, -1, -0.75, -1.25, -1, 0.75, 1.25, -1, 0.75, -1.25, -1, -0.75, 1.25, -1, 0.75, 1.25, -1, -0.75, -1.25, -1, -0.75)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fevyy"]
+size = Vector3(4.878418, 0.2, 1.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gt3je"]
+albedo_texture = ExtResource("16_k12tt")
+uv1_triplanar = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3pmx8"]
+size = Vector3(4.878418, 0.2, 1.5)
+
+[sub_resource type="Animation" id="Animation_k12tt"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sun/DirectionalLight3D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.9621273, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("WorldEnvironment:environment:sky:sky_material:sky_horizon_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.87867075, 0.558812, 0.49347132, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("WorldEnvironment:environment:sky:sky_material:sky_curve")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.12613454]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("WorldEnvironment:environment:sky:sky_material:ground_horizon_color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.8784314, 0.5568628, 0.49411765, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sun/DirectionalLight3D:light_energy")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [2.5]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Sun/DirectionalLight3D:light_color")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.8966689, 0.50017333, 0.40464708, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("WorldEnvironment:environment:fog_light_color")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.91922075, 0.5159709, 0.39468592, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("WorldEnvironment:environment:fog_sun_scatter")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.75]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("WorldEnvironment:environment:fog_sky_affect")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.07]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("WorldEnvironment:environment:sky:sky_material:sky_top_color")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.385, 0.454, 0.55, 1)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("WorldEnvironment:environment:sky:sky_material:sky_energy_multiplier")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.25]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("WorldEnvironment:environment:sky:sky_material:ground_energy_multiplier")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.25]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("WorldEnvironment:environment:sky:sky_material:sky_cover_modulate")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_h1bgf"]
+resource_name = "day_cycle"
+length = 180.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sun/DirectionalLight3D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 180),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-6.2831855, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("WorldEnvironment:environment:sky:sky_material:sky_horizon_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 15.4, 72.666664, 89.470184, 105.14171, 164.69351, 180),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(0.87867075, 0.558812, 0.49347132, 1), Color(0.6253812, 0.65784943, 0.70472366, 1), Color(0.6253812, 0.65784943, 0.70472366, 1), Color(0.87867075, 0.558812, 0.49347132, 1), Color(0.5312636, 0.6666875, 0.832816, 1), Color(0.5312636, 0.6666875, 0.832816, 1), Color(0.87867075, 0.558812, 0.49347132, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("WorldEnvironment:environment:sky:sky_material:sky_curve")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 15.4, 72.666664, 89.470184, 105.14171, 164.69351, 180),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.12613454, 0.15, 0.15, 0.12613454, 0.15, 0.15, 0.12613454]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("WorldEnvironment:environment:sky:sky_material:ground_horizon_color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 15.4, 72.666664, 89.470184, 105.14171, 164.69351, 180),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(0.8784314, 0.5568628, 0.49411765, 1), Color(0.62352943, 0.65882355, 0.7058824, 1), Color(0.62352943, 0.65882355, 0.7058824, 1), Color(0.8784314, 0.5568628, 0.49411765, 1), Color(0.5294118, 0.6666667, 0.83137256, 1), Color(0.5294118, 0.6666667, 0.83137256, 1), Color(0.8784314, 0.5568628, 0.49411765, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sun/DirectionalLight3D:light_energy")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 15.4, 72.666664, 89.470184, 105.14171, 164.69351, 180),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [2.5, 1.0, 1.0, 2.5, 0.0, 0.0, 2.5]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Sun/DirectionalLight3D:light_color")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 15.4, 72.666664, 89.470184, 105.14171, 164.69351, 180),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(0.8966689, 0.50017333, 0.40464708, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(0.8966689, 0.50017333, 0.40464708, 1), Color(0, 0, 0, 1), Color(0, 0, 0, 1), Color(0.8966689, 0.50017333, 0.40464708, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("WorldEnvironment:environment:fog_light_color")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 15.4, 72.666664, 89.470184, 105.14171, 164.69351, 180),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(0.91922075, 0.5159709, 0.39468592, 1), Color(0.518, 0.553, 0.608, 1), Color(0.518, 0.553, 0.608, 1), Color(0.91922075, 0.5159709, 0.39468592, 1), Color(0.2533141, 0.23662063, 0.46895558, 1), Color(0.2533141, 0.23662063, 0.46895558, 1), Color(0.91922075, 0.5159709, 0.39468592, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("WorldEnvironment:environment:fog_sun_scatter")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 15.4, 72.666664, 89.470184, 180),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.75, 0.0, 0.0, 0.75, 0.75]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("WorldEnvironment:environment:fog_sky_affect")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 15.4, 72.666664, 89.470184, 180),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.07, 0.0, 0.0, 0.07, 0.07]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("WorldEnvironment:environment:sky:sky_material:sky_top_color")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 15.400013, 72.66668, 89.470184, 105.14171, 164.69351, 180),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(0.44428802, 0.40775555, 0.6592319, 1), Color(0.35039973, 0.45779437, 0.587967, 1), Color(0.35039973, 0.45779437, 0.587967, 1), Color(0.44428802, 0.40775555, 0.6592319, 1), Color(0.32756606, 0.4455977, 0.6727891, 1), Color(0.32756606, 0.4455977, 0.6727891, 1), Color(0.44428802, 0.40775555, 0.6592319, 1)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("WorldEnvironment:environment:sky:sky_material:sky_energy_multiplier")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 89.4702, 105.14171, 164.69351, 180),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.0, 1.0, 0.25, 0.25, 1.0]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("WorldEnvironment:environment:sky:sky_material:ground_energy_multiplier")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 89.4702, 105.14171, 164.69351, 180),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.0, 1.0, 0.25, 0.25, 1.0]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("WorldEnvironment:environment:sky:sky_material:sky_cover_modulate")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 15.671501, 75.2233, 89.4702, 105.1417, 164.6935, 180),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 1), Color(0, 0, 0, 1), Color(0, 0, 0, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_b3802"]
+_data = {
+&"RESET": SubResource("Animation_k12tt"),
+&"day_cycle": SubResource("Animation_h1bgf")
+}
+
+[sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_jkdf5"]
+_shader_parameters = {
+&"bias_distance": null,
+&"blend_sharpness": null,
+&"depth_blur": null,
+&"distant_normal_scale": null,
+&"flat_terrain_normals": null,
+&"general_uniforms": null,
+&"mipmap_bias": null,
+&"mipmaps": null,
+&"private": null
+}
+world_background = 0
+max_regions = 128
+
+[node name="Main" type="Node" unique_id=272859766]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1571242353]
+environment = SubResource("Environment_6oxv2")
+
+[node name="Sun" type="Node3D" parent="." unique_id=850131359]
+transform = Transform3D(0.94896674, 0.3153754, 0, -0.3153754, 0.94896674, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Sun" unique_id=141109666]
+transform = Transform3D(1.0000002, 0, 0, 0, 0.57177603, 0.82040995, 0, -0.8204099, 0.5717761, 0, 0, 0)
+light_color = Color(0.8966689, 0.50017333, 0.40464708, 1)
+light_energy = 2.5
 shadow_enabled = true
 
-[node name="Objects" type="Node3D" parent="." unique_id=1660286162]
+[node name="Player" parent="." unique_id=533158011 instance=ExtResource("1_jjgbg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.056458, 0)
 
-[node name="Ground" type="StaticBody3D" parent="Objects" unique_id=603572496]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
-collision_mask = 0
+[node name="Objects" type="Node3D" parent="." unique_id=1387266960]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Objects/Ground" unique_id=629393376]
+[node name="Plane" type="StaticBody3D" parent="Objects" unique_id=1682741519]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20.53158)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/Plane" unique_id=1517822405]
+shape = SubResource("BoxShape3D_ikl8t")
+metadata/_edit_group_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Objects/Plane" unique_id=1562393602]
 mesh = SubResource("BoxMesh_6oxv2")
+surface_material_override/0 = SubResource("StandardMaterial3D_hibaj")
 metadata/_edit_group_ = true
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/Ground" unique_id=2086392727]
-shape = SubResource("BoxShape3D_tjbu5")
-metadata/_edit_group_ = true
+[node name="Wall" type="StaticBody3D" parent="Objects" unique_id=2144293092]
+transform = Transform3D(0.8974765, 0, -0.44106227, 0, 1, 0, 0.44106227, 0, 0.8974765, 7.3601418, 5.1989164, -27.751308)
 
-[node name="Wall" type="StaticBody3D" parent="Objects" unique_id=237223674]
-transform = Transform3D(0.93690354, 0, -0.349588, 0, 1, 0, 0.349588, 0, 0.93690354, 3.4629092, 2.5, -3.7653608)
-collision_mask = 0
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Objects/Wall" unique_id=2103206652]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Objects/Wall" unique_id=508567717]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 0)
 mesh = SubResource("BoxMesh_ikl8t")
+surface_material_override/0 = SubResource("StandardMaterial3D_pdsj5")
 metadata/_edit_group_ = true
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/Wall" unique_id=199109322]
-shape = SubResource("BoxShape3D_3qyq8")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/Wall" unique_id=341124301]
+shape = SubResource("BoxShape3D_f7b5r")
 metadata/_edit_group_ = true
 
-[node name="Box1" type="StaticBody3D" parent="Objects" unique_id=859516138]
-transform = Transform3D(0.76145613, 0, 0.64821637, 0, 1, 0, -0.64821637, 0, 0.76145613, 5.5230885, 0.5, 5.6464205)
+[node name="Box1" type="StaticBody3D" parent="Objects" unique_id=1383585606]
+transform = Transform3D(0.94838685, 0, 0.31711578, 0, 1, 0, -0.31711578, 0, 0.94838685, -8.334476, 1.5036762, -22.010178)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Objects/Box1" unique_id=707574027]
+mesh = SubResource("BoxMesh_c2iyn")
+surface_material_override/0 = SubResource("StandardMaterial3D_ee4r6")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/Box1" unique_id=1226450567]
+shape = SubResource("BoxShape3D_c2iyn")
+metadata/_edit_group_ = true
+
+[node name="Box2" type="StaticBody3D" parent="Objects" unique_id=891093698]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7577944, 0.9979565, -21.421211)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Objects/Box2" unique_id=888749888]
+mesh = SubResource("BoxMesh_gt3je")
+surface_material_override/0 = SubResource("StandardMaterial3D_3pmx8")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/Box2" unique_id=1724451883]
+shape = SubResource("BoxShape3D_u50mg")
+metadata/_edit_group_ = true
+
+[node name="Box3" type="StaticBody3D" parent="Objects" unique_id=1177679048]
+transform = Transform3D(0.90018815, 0, -0.43550125, 0, 1, 0, 0.43550125, 0, 0.90018815, -11.097516, 1.217103, -19.250399)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Objects/Box3" unique_id=818777067]
+mesh = SubResource("BoxMesh_cbgmd")
+surface_material_override/0 = SubResource("StandardMaterial3D_1w6v2")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/Box3" unique_id=1930480495]
+shape = SubResource("BoxShape3D_ueoa1")
+metadata/_edit_group_ = true
+
+[node name="Ramp1" type="StaticBody3D" parent="Objects" unique_id=390989604]
+transform = Transform3D(0.72409767, 0, -0.68969744, 0, 1, 0, 0.68969744, 0, 0.72409767, 12.361707, 1.2602645, -11.209137)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Objects/Ramp1" unique_id=1252741215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24238062, 0)
+mesh = SubResource("PrismMesh_6oxv2")
+surface_material_override/0 = SubResource("StandardMaterial3D_h1bgf")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/Ramp1" unique_id=1862827452]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24238062, 0)
+shape = SubResource("ConcavePolygonShape3D_b3802")
+metadata/_edit_group_ = true
+
+[node name="Ramp2" type="StaticBody3D" parent="Objects" unique_id=720678488]
+transform = Transform3D(-0.7240976, 0, 0.6896975, 0, 1, 0, -0.6896975, 0, -0.7240976, 7.0130353, 1.2602645, -16.303705)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Objects/Ramp2" unique_id=989027490]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24238062, 0)
+mesh = SubResource("PrismMesh_6oxv2")
+surface_material_override/0 = SubResource("StandardMaterial3D_h1bgf")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/Ramp2" unique_id=274150597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24238062, 0)
+shape = SubResource("ConcavePolygonShape3D_b3802")
+metadata/_edit_group_ = true
+
+[node name="Bridge" type="StaticBody3D" parent="Objects" unique_id=780266234]
+transform = Transform3D(0.72409767, 0, -0.68969744, 0, 1, 0, 0.68969744, 0, 0.72409767, 8.467573, 2.3992605, -14.91827)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Objects/Bridge" unique_id=985334319]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.683855, 0, 0)
+mesh = SubResource("BoxMesh_fevyy")
+surface_material_override/0 = SubResource("StandardMaterial3D_gt3je")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/Bridge" unique_id=333218335]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.683855, 0, 0)
+shape = SubResource("BoxShape3D_3pmx8")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=244033502]
+libraries/ = SubResource("AnimationLibrary_b3802")
+autoplay = &"day_cycle"
+speed_scale = 5.0
+
+[node name="Terrain3D" type="Terrain3D" parent="." unique_id=1008887741]
+data_directory = "res://Terrain"
+material = SubResource("Terrain3DMaterial_jkdf5")
+assets = ExtResource("10_hptm8")
 collision_mask = 0
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Objects/Box1" unique_id=975969663]
-mesh = SubResource("BoxMesh_oashu")
-metadata/_edit_group_ = true
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/Box1" unique_id=679384098]
-shape = SubResource("BoxShape3D_bka7e")
-metadata/_edit_group_ = true
-
-[node name="Box2" type="StaticBody3D" parent="Objects" unique_id=2012001926]
-transform = Transform3D(0.94639945, 0, -0.32299897, 0, 1, 0, 0.32299897, 0, 0.94639945, 0.060996294, 0.75, 7.1166472)
-collision_mask = 0
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Objects/Box2" unique_id=1927563656]
-mesh = SubResource("BoxMesh_nks8n")
-metadata/_edit_group_ = true
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/Box2" unique_id=992042068]
-shape = SubResource("BoxShape3D_bk410")
-metadata/_edit_group_ = true
-
-[node name="Box3" type="StaticBody3D" parent="Objects" unique_id=1702530980]
-transform = Transform3D(0.97866255, 0, 0.20547406, 0, 1, 0, -0.20547406, 0, 0.97866255, 3.3689704, 1, 8.541665)
-collision_mask = 0
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Objects/Box3" unique_id=1637943298]
-mesh = SubResource("BoxMesh_osah3")
-metadata/_edit_group_ = true
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Objects/Box3" unique_id=165900627]
-shape = SubResource("BoxShape3D_f18ig")
-metadata/_edit_group_ = true
-
-[node name="Player" parent="." unique_id=344870658 instance=ExtResource("6_21xkr")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6489105, 0)
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1871747187]
-environment = SubResource("Environment_6oxv2")
+mesh_lods = 4
+displacement_sharpness = 0.5
+top_level = true
+metadata/_edit_lock_ = true
