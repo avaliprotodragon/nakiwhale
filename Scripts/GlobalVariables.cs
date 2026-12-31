@@ -12,6 +12,9 @@ public partial class GlobalVariables : Node
     public NodePath previously_selected_menu;
 
 
+    public float time_of_day;
+
+
     public static GlobalVariables Instance { get; private set; }
     public override void _Ready()
     {

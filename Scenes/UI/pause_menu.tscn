@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://c6chiba63pik1"]
+
+[ext_resource type="FontFile" uid="uid://bvnpvuwae8hr1" path="res://Assets/Fonts/TurretRoad-Bold.ttf" id="1_emv3i"]
+
+[node name="PauseMenu" type="Control" unique_id=1055598659]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1910413343]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="MarginContainer" unique_id=1103083435]
+layout_mode = 2
+color = Color(0, 0, 0, 0.5411765)
+
+[node name="Title" type="MarginContainer" parent="MarginContainer/ColorRect" unique_id=1789654642]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+grow_horizontal = 2
+theme_override_constants/margin_top = 264
+
+[node name="Label" type="Label" parent="MarginContainer/ColorRect/Title" unique_id=35997092]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_emv3i")
+theme_override_font_sizes/font_size = 48
+text = "THIS IS A PAUSE MENU, FUCK YOU"
+
+[node name="Buttons" type="MarginContainer" parent="MarginContainer/ColorRect" unique_id=269965917]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -58.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_bottom = 201
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/ColorRect/Buttons" unique_id=213407423]
+propagate_maximum_size = false
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="FUCKYOU" type="Button" parent="MarginContainer/ColorRect/Buttons/VBoxContainer" unique_id=1471965590]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("1_emv3i")
+theme_override_font_sizes/font_size = 32
+text = "NO, FUCK YOU"
+
+[node name="Options" type="Button" parent="MarginContainer/ColorRect/Buttons/VBoxContainer" unique_id=1729453224]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("1_emv3i")
+theme_override_font_sizes/font_size = 32
+text = "Options"

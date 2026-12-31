@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://qths4l73bi5x" path="res://Assets/Skyboxes/skybox-orion-226-4096.hdr" id="1_6iyac"]
 [ext_resource type="PackedScene" uid="uid://crd2mjstgt7h7" path="res://Scenes/player.tscn" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://23x85uothqnq" path="res://Scenes/UI/ui.tscn" id="10_d1ilt"]
 [ext_resource type="Terrain3DAssets" uid="uid://c7oqpa0uqa0bf" path="res://Terrain/new_terrain_3d_assets.tres" id="10_hptm8"]
 [ext_resource type="Texture2D" uid="uid://bfed6ncgd28yk" path="res://Assets/Textures/Dark/texture_03.png" id="11_wsu2k"]
 [ext_resource type="Texture2D" uid="uid://snf5vjq7qy3e" path="res://Assets/Textures/Dark/texture_01.png" id="12_k12tt"]
@@ -586,3 +587,5 @@ mesh_lods = 4
 displacement_sharpness = 0.5
 top_level = true
 metadata/_edit_lock_ = true
+
+[node name="UI" parent="." unique_id=1658453294 instance=ExtResource("10_d1ilt")]

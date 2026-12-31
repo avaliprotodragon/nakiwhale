@@ -30,23 +30,6 @@ public partial class Player : CharacterBody3D
         MoveAndSlide();
     }
 
-    public override void _UnhandledInput(InputEvent @event)
-    {
-        if (@event is InputEventKey key_event && key_event.Pressed)
-        {
-            if (key_event.Keycode == Key.Escape)
-            {
-                if (Input.MouseMode == Input.MouseModeEnum.Captured)
-                {
-                    Input.MouseMode = Input.MouseModeEnum.Visible;
-                } else
-                {
-                    Input.MouseMode = Input.MouseModeEnum.Captured;
-                }
-            }
-        }
-    }
-
     private void _on_camera_rotate(float value)
     {
         RotateY(value);
