@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://c6chiba63pik1"]
 
+[ext_resource type="Script" uid="uid://b4qtebli0f8jy" path="res://Scripts/UI/PauseMenu.cs" id="1_8rf44"]
 [ext_resource type="FontFile" uid="uid://bvnpvuwae8hr1" path="res://Assets/Fonts/TurretRoad-Bold.ttf" id="1_emv3i"]
 
 [node name="PauseMenu" type="Control" unique_id=1055598659]
@@ -9,6 +10,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_8rf44")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1910413343]
 layout_mode = 1
@@ -20,7 +22,7 @@ grow_vertical = 2
 
 [node name="ColorRect" type="ColorRect" parent="MarginContainer" unique_id=1103083435]
 layout_mode = 2
-color = Color(0, 0, 0, 0.5411765)
+color = Color(0, 0, 0, 0.5882353)
 
 [node name="Title" type="MarginContainer" parent="MarginContainer/ColorRect" unique_id=1789654642]
 layout_mode = 1
@@ -67,3 +69,5 @@ size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("1_emv3i")
 theme_override_font_sizes/font_size = 32
 text = "Options"
+
+[connection signal="pressed" from="MarginContainer/ColorRect/Buttons/VBoxContainer/Options" to="." method="_on_options_pressed"]
